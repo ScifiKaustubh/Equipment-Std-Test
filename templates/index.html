@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Standard Test</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="main-container">
+
+    <header class="page-header">
+        <h1>Equipment Standard Test</h1>
+        <p>Engineering Drawing & Data Sheet Comparison</p>
+    </header>
+
+    <section class="upload-section">
+
+        <h2>Upload Documents</h2>
+
+        <form id="uploadForm">
+
+            <div class="upload-grid">
+
+                <div class="upload-card">
+                    <label for="drawing">
+                        Engineering Drawing PDF
+                    </label>
+
+                    <input type="file"
+                           id="drawing"
+                           name="drawing"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                    <span id="drawingName">
+                        No file selected
+                    </span>
+                </div>
+
+                <div class="upload-card">
+                    <label for="datasheet">
+                        Data Sheet PDF
+                    </label>
+
+                    <input type="file"
+                           id="datasheet"
+                           name="datasheet"
+                           accept=".pdf,application/pdf"
+                           required>
+
+                    <span id="datasheetName">
+                        No file selected
+                    </span>
+                </div>
+
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Run AI Analysis
+            </button>
+
+        </form>
+
+        <div id="status" class="status-message" hidden></div>
+
+    </section>
+
+    <section id="resultSection" hidden>
+
+        <div class="result-header">
+            <div>
+                <h2>AI Engineering Analysis Report</h2>
+                <p>Manufacturing process and technical comparison</p>
+            </div>
+        </div>
+
+        <!-- MANUFACTURING PROCESS FLOWCHART -->
+
+
+<section class="report-card process-card">
+
+    <div class="process-heading">
+        <h3>Process flow</h3>
+        <span id="operationCount">0 operations · click one for detail</span>
+    </div>
+
+    <div id="processFlow" class="process-grid"></div>
+
+    <div class="process-legend">
+        <span>
+            <i class="legend-color new-machine"></i>
+            Needs new machine
+        </span>
+
+        <span>
+            <i class="legend-color existing-capacity"></i>
+            Uses existing capacity
+        </span>
+
+        <span>
+            <i class="legend-color not-assessed"></i>
+            Capacity not assessed
+        </span>
+    </div>
+
+    <div id="operationDetails" class="operation-details" hidden>
+
+        <div class="detail-heading">
+            <h3 id="detailOperationTitle">Operation Details</h3>
+
+            <button type="button"
+                    id="closeOperationDetails"
+                    aria-label="Close operation details">
+                ×
+            </button>
+        </div>
+
+        <div class="detail-content">
+            <p><strong>Operation Code:</strong>
+                <span id="detailCode"></span>
+            </p>
+
+            <p><strong>Process Category:</strong>
+                <span id="detailCategory"></span>
+            </p>
+
+            <p><strong>Capacity Status:</strong>
+                <span id="detailCapacity"></span>
+            </p>
+
+            <p><strong>Process Description:</strong>
+                <span id="detailDescription"></span>
+            </p>
+
+            <p><strong>Remarks:</strong>
+                <span id="detailRemarks"></span>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNICAL SPECIFICATIONS -->
+
+<section class="report-card">
+
+    <h3>2. Technical Specifications</h3>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody id="specificationsTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ITEMS TO CONFIRM -->
+
+<section class="report-card">
+
+    <h3>3. Assumptions / Items to Confirm</h3>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody id="confirmationTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- OVERALL CONCLUSION -->
+
+<section class="report-card conclusion-card">
+
+    <h3>4. Overall Conclusion</h3>
+
+    <p id="conclusion"></p>
+
+</section>
+
+
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
